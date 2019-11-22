@@ -1,4 +1,3 @@
-# Omnicore DIY hardware solutions
 ## Introduction
 
 Omnicore does not need special hardware beyond RileyLink. But if you are interested in having less to carry, or need a wateproof solution, read on for more custom solutions...
