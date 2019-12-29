@@ -8,35 +8,30 @@ Thus it has, and will continue to have an ever growing complex implementation.
 * Proprietary information is the enemy of the people.
 * Don't be an enemy of the people.
 
-# Roadmap
-This is a basic outline of the OmniCore roadmap, involving various software and hardware components along the way. **Note that as of today (May 27th, 2019) only Milestone #1 is being actually implemented and readied for release.** Rest of these projects are subject to preconditions and constraints (time, money, resources) and are therefore only a naive representation of my various ideas.
+# OmniCore Roadmap
+## OmniCore v1.0 Beta
+Release date 30.12.2019
 
-## OmniCore - Software
-### Milestone #1 _The pie isn't a lie_
-The first milestone will expose the complete functionality of OmniPy as an android application and provide the same experience as with omnipy, utilizing only the android device and RileyLink.
+A feature-cut version of the originally intended v1.0, due to many users having adopted the alpha release from July 2019 and using it on a daily basis. (300 active daily users as of December 2019)
 
-It will be provided as an android application and needs to be installed on the same android device as Android APS; if looping is desired. Similar to omnipy, a custom version of Android APS will be made available which will include the "OmniCore" pump driver.
+This release does not add any visible functionality to the alpha version, but adds numerous stability features which were missing in the alpha version along with significant improvements in communication performance. It features integration with AndroidAPS v2.5.1 and a new user interface within Android APS that provides detailed information about the integration.
 
-### Milestone #2 _Getting to the core_
-This milestone will add several new features to the android application and establish it as a core platform module. It will also aim to extend the platform support to Samsung Tizen and Android Wear.
+## OmniCore v1.0
 
-### Milestone #3 _It's hot in here_
-This milestone will extend OmniCore's capabilities significantly, making it one of a kind. It will also aim to add platform support for Apple iOS.
+- Fixes of bugs discovered in the beta release
+- Small improvements, if any.
+- Possibly more AndroidAPS user interface features.
 
-### Milestone #4 _Supersymmetry_
-This is the final milestone for OmniCore, which aims to add support for several online and offline services around diabetes management.
+## OmniCore v1.x
 
-## Radio for the people
-Radio for the people is the general name for several projects which shall be prioritized according to various environment variables, while OmniCore development is progressing.
+- Managing multiple pods, multiple user profiles local and remote
+- Streamlined user interface for pod commands, data visualization
+- Pod alarms and various configuration options
+- Custom extended bolus and temporary basal patterns
 
-### Omnipod Eros - _Bow to the heart_
-This project will provide a cost-effective radio hardware and an efficient software solution for Omnipod Eros and will seek to improve radio communications.
+## Independent objectives
 
-### Omnipod Dash - _Killed the sub-GHz star_
-OmniCore is built to support OmniPod Dash natively from the ground up. This project involves the deciphering of Omnipod Dash protocol and integration of it into OmniCore software on various platforms; as well as into the radio hardware.
-
-### Dexcom Reader - _Don't miss a beat_
-Integration of Dexcom protocol into the newly developed radio hardware for increased CGM coverage and to support new/upcoming features.
-
-### OmniCore - _Spooky action at a distance_
-A follow-up project for custom radio hardware and wearables, after OmniCore has reached milestone #4.
+- Standalone app for Samsung Galaxy Watch
+- OmniPod Dash support
+- Dexcom G6 support
+- Drug delivery automation
