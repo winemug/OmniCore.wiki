@@ -3,9 +3,13 @@
 Omnicore does not need special hardware beyond RileyLink. However, the hardware can be improved upon, and various custom hardware solutions are possible. This page details some of them, all of which need electronics/soldering skills. (If you do not have these skills, local mobile phone repair shops may be willing to do the work for you).
 
 •	A replacement ceramic antenna, which improves RileyLink reception / range but keeps it in the same form factor. 
+
 •	A replacement balun (a SMD component on the RileyLink board) which improves RileyLink further.
+
 •	Mounting RileyLink in S7 phone case (similar idea can be applied to other phones).
+
 •	RileyLink attached to back of phone using 3D printed case.
+
 •	Waterproof swim-compliant RileyLink with wireless charging, including custom wire antenna design.
 
 Overall, improving the antenna / balun will extend the reception / range, meaning the RileyLink can be further away from the pod and still work OK. It will also reduce the number of pod ‘screamers’. So if you are having problems with range / disconnections or screamers replacing the antenna (as a fairly straightforward first step) and balun (as a trickier second step) are worth considering.
@@ -36,20 +40,32 @@ This is a fairly tricky SMD soldering job: the component is just 2mm long with 0
 <img src="https://github.com/dexdan/pivoltage/blob/master/balun_highlighted3.jpg?raw=true" width=300 />
  
 Parts needed:
+
 •	**Johanson 0433BM15A0001E** balun - available from electronics suppliers such as Farnell, Digikey, Mouser etc (not on ebay / Amazon at the time of writing).
+
 •	Bismuth solder for desoldering, such as **Chip Quik Low Melt 58C SMD Removal Alloy**. You won’t need much – there are some ebay suppliers supplying it in single lengths; electronics suppliers tend to supply tubs with lots of lengths which are quite costly and you won’t need that much.
+
 •	Solder paste such as **Chip Quik SMD291AX**. Available from electronics suppliers such as Farnell, Digikey, Mouser etc.
+
 •	Liquid flux, such as **Topnik TK83**. Available from ebay or electronics suppliers such as Farnell, Digikey, Mouser etc.
+
 •	De-solder braid / wick.
+
 •	IPA 99.9% alcohol for cleaning.
+
 •	Cotton buds.
+
 •	Cocktail sticks.
+
 •	Heatgun – a 1500W paint-stripping type heatgun, with 2/3 temperature modes and a small head. Various available thru ebay or local hardware stores. (Or you could spend 40x as much on a SMD soldering station, but you won’t need it!!)
+
 •	Heat mat
+
 •	Normal soldering iron
+
 •	Magnifying glass / eye loupe
 
-Steps as follows, but essentially you need to follow the same kind of steps as in the youtube videos above. Before starting I would recommend practicing on some SMD soldering with an old board (I practiced on an old DVD player board).
+Steps as follows, but essentially you need to follow the same kind of steps as in the youtube videos above. Before starting I would recommend practicing some SMD soldering with an old board (I practiced on an old DVD player board).
 
 1.	Apply flux.
 
@@ -63,7 +79,7 @@ Steps as follows, but essentially you need to follow the same kind of steps as i
 
 6.	Lightly heat board with heat gun (a few seconds on lower setting).
 
-7.	Apply a very small amount of solder paste to the 6 pads. A warm board will mean it will 'flow' on. (Note this is one technique not shown on the youtube videos). You need to ensure that there is paste on every pad BUT not too much*; it doesn't matter if the paste bridges the pads as it will shift away from them when heated. 
+7.	Apply a very small amount of solder paste to the 6 pads. A warm board will mean it will 'flow' on. (Note this is one technique not shown on the youtube videos but it is helpful to do this way to avoid getting too much solder paste). You need to ensure that there is paste on every pad BUT not too much*; it doesn't matter if the paste bridges the pads as it will shift away from them when heated. 
 
 *You don't need much but it does need to go on all pads. Typically you will have too much paste if a thick line is on top of the pads like in some of the videos. I examined with a magnifying glass at this point and removed a bit of excess paste (and a filament from a cotton bud that could have caused problems!) with a cocktail stick. 
 
