@@ -1,6 +1,79 @@
 ## Introduction
 
-Omnicore does not need special hardware beyond RileyLink. But if you are interested in having less to carry, or need a wateproof solution, read on for more custom solutions...
+Omnicore does not need special hardware beyond RileyLink. However, the hardware can be improved upon, and various custom hardware solutions are possible. This page details some of them, all of which need electronics/soldering skills. (If you do not have these skills, local mobile phone repair shops may be willing to do the work for you).
+
+•	A replacement ceramic antenna, which improves RileyLink reception / range but keeps it in the same form factor. 
+•	A replacement balun (a SMD component on the RileyLink board) which improves RileyLink further.
+•	Mounting RileyLink in S7 phone case (similar idea can be applied to other phones).
+•	RileyLink attached to back of phone using 3D printed case.
+•	Waterproof swim-compliant RileyLink with wireless charging, including custom wire antenna design.
+
+Overall, improving the antenna / balun will extend the reception / range, meaning the RileyLink can be further away from the pod and still work OK. It will also reduce the number of pod ‘screamers’. So if you are having problems with range / disconnections or screamers replacing the antenna (as a fairly straightforward first step) and balun (as a trickier second step) are worth considering.
+
+## Replacement ceramic antenna
+
+The default 433mhz RileyLink is supplied with a helical antenna. This is generally OK but it can be replaced with a **Johanson 0433AT62A0020E** ceramic antenna, which will give a 10-15% improvement in reception. The RileyLink should continue to fit in the default case.
+
+It is a fairly easy change, for someone with basic soldering skills, and is worth doing. Please note that, while the ceramic antenna works well for Omnicore, we have had some reports that the ceramic antenna may not work well with Loop (giving problems with pod pairing).
+
+This antenna is available from ebay, Amazon, and electronics suppliers such as Farnell, Digikey, Mouser etc (ebay / Amazon probably best as the electronics suppliers tend to have large shipping charges).
+To fit this, there are two slightly different approaches – take your pick:
+
+1.	Unsolder the old helical antenna. Flux one corner of the new ceramic antenna terminal (the end with the beige rectangle) and tin it with some solder. Use electrical tape to cover the pad next to the antenna pad (this is to stop a short). Flux the antenna pad on the board. Place the antenna in position (hold it temporarily with tape). Heat with an iron from the top until the solder joins.
+
+<img src="https://github.com/dexdan/pivoltage/blob/master/ceramic_antenna_cropped1.jpg?raw=true" width=400 />
+  
+2.	Snip off the old antenna, leaving a 1mm vertical stub. Use electrical tape to cover the pad next to the antenna pad (this is to stop a short). Flux the stub and tinned the end of the aerial then put a drop of solder on the flat of the iron and touched it to the stub. The solder ran down and joined both.
+
+<img src="https://github.com/dexdan/pivoltage/blob/master/ceramic_antenna_2.jpg?raw=true" width=300 />
+
+## Replacement balun
+
+A balun is a component which ‘matches’ the radio signal produced by an integrated circuit with the antenna used. The 433mhz RileyLink is supplied with a 915Mhz balun (originally designed for Medtronic pump use) which works, but not as well as it might do for 433mhz omnipod use. It is therefore possible to replace the default balun with a more appropriate balun - the **Johanson 0433BM15A0001E**. This will give a 10-15% improvement in reception (combined with the ceramic antenna replacement, this will give a 20-30% reception improvement). The RileyLink will continue to fit in the default case.
+
+This is a fairly tricky SMD soldering job: the component is just 2mm long with 0.3mm pin spacing. But it is worth doing if you have the skills to do it. If you do not have SMD soldering skills, I highly recommend you watch these videos about SMD soldering techniques: [https://www.youtube.com/watch?v=4OYakUQmgd0](https://www.youtube.com/watch?v=4OYakUQmgd0) and [https://www.youtube.com/watch?v=_g8mvs482Ng](https://www.youtube.com/watch?v=_g8mvs482Ng). This photo shows the balun marked; note the orientation, with the dot away from the CC1110 IC: 
+
+<img src="https://github.com/dexdan/pivoltage/blob/master/balun_highlighted3.jpg?raw=true" width=300 />
+ 
+Parts needed:
+•	**Johanson 0433BM15A0001E** balun - available from electronics suppliers such as Farnell, Digikey, Mouser etc (not on ebay / Amazon at the time of writing).
+•	Bismuth solder for desoldering, such as **Chip Quik Low Melt 58C SMD Removal Alloy**. You won’t need much – there are some ebay suppliers supplying it in single lengths; electronics suppliers tend to supply tubs with lots of lengths which are quite costly and you won’t need that much.
+•	Solder paste such as **Chip Quik SMD291AX**. Available from electronics suppliers such as Farnell, Digikey, Mouser etc.
+•	Liquid flux, such as **Topnik TK83**. Available from ebay or electronics suppliers such as Farnell, Digikey, Mouser etc.
+•	De-solder braid / wick.
+•	IPA 99.9% alcohol for cleaning.
+•	Cotton buds.
+•	Cocktail sticks.
+•	Heatgun – a 1500W paint-stripping type heatgun, with 2/3 temperature modes and a small head. Various available thru ebay or local hardware stores. (Or you could spend 40x as much on a SMD soldering station, but you won’t need it!!)
+•	Heat mat
+•	Normal soldering iron
+•	Magnifying glass / eye loupe
+
+Steps as follows, but essentially you need to follow the same kind of steps as in the youtube videos above. Before starting I would recommend practicing on some SMD soldering with an old board (I practiced on an old DVD player board).
+
+1.	Apply flux.
+
+2.	Heat old balun with an iron, and apply bismuth solder liberally. 
+
+3.	Flick old balun out of the way with an iron or with a cocktail stick. 
+
+4.	Dip solder wick in flux, then put that on top of the bismuth solder with iron to wick it all up. 
+
+5.	Clean area with ipa, using a cotton bud. Check board is clean (shiny pads) and as solder free as poss. 
+
+6.	Lightly heat board with heat gun (a few seconds on lower setting).
+
+7.	Apply a very small amount of solder paste to the 6 pads. A warm board will mean it will 'flow' on. (Note this is one technique not shown on the youtube videos). You need to ensure that there is paste on every pad BUT not too much*; it doesn't matter if the paste bridges the pads as it will shift away from them when heated. 
+
+*You don't need much but it does need to go on all pads. Typically you will have too much paste if a thick line is on top of the pads like in some of the videos. I examined with a magnifying glass at this point and removed a bit of excess paste (and a filament from a cotton bud that could have caused problems!) with a cocktail stick. 
+
+8.	Place balun in place with tweezers; ensure correct orientation (dot away from IC). Check again orientation/position and that there is paste under each pad. 
+
+9.	Heat with heat gun, keep it moving, low setting to start then blast on hot in the last second once solder starts melting. 
+
+10.	Remove heatgun. Check with magnifying glass for any solder bridges. If so v gently sort those out by fluxing then applying soldering iron and flicking out of way with iron or cocktail stick. 
+
+11.	Done! Best of luck.
 
 ## RileyLink in Samsung S7 power case [by @dexdan]
 
@@ -15,6 +88,8 @@ Here is how to put RileyLink (433) in a Samsung S7 battery case. It allows for u
 3. Desolder the battery. Snip away & desolder the large USB power socket.
 
 4. Prepare RileyLink - snip away and desolder white JST battery connector, solder on wires in its place. 
+
+4 a. I would recommend replacing the balun as detailed above. Without doing this, the reception may not be good enough with this case setup to avoid screamers etc.
 
 4 b. Remove black socket covers on programming pins. 
 
