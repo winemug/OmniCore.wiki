@@ -41,7 +41,7 @@ This is a fairly tricky SMD soldering job: the component is just 2mm long with 0
  
 Parts needed:
 
-•	**Johanson 0433BM15A0001E** balun - available from electronics suppliers such as Farnell, Digikey, Mouser etc (not on ebay / Amazon at the time of writing).
+•	**Johanson 0433BM15A0001E** balun - available from electronics suppliers such as Farnell, Digikey, Mouser etc (not on ebay / Amazon at the time of writing). You might want to buy 2 or 3; these things are smaller than a grain of rice and if you drop one, you might not find it!
 
 •	Bismuth solder for desoldering, such as **Chip Quik Low Melt 58C SMD Removal Alloy**. You won’t need much – there are some ebay suppliers supplying it in single lengths; electronics suppliers tend to supply tubs with lots of lengths which are quite costly and you won’t need that much.
 
@@ -64,6 +64,8 @@ Parts needed:
 •	Normal soldering iron
 
 •	Magnifying glass / eye loupe
+
+•	Needle-nose tweezers
 
 Steps as follows, but essentially you need to follow the same kind of steps as in the youtube videos above. Before starting I would recommend practicing some SMD soldering with an old board (I practiced on an old DVD player board).
 
