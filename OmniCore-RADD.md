@@ -4,6 +4,15 @@
 
 ## Frequently Asked Questions
 
+### What does OmniCore RADD do differently than ___ ?
+OmniCore RADD requires:
+
+**NO carb entries**<br/>
+**NO basal schedules**<br/>
+**NO sensitivity ratios**<br/>
+
+It works with facts and does not put the weight on your shoulders.
+
 ### How does it work?
 OmniCore RADD analyzes blood glucose values and insulin injections/infusions in the recent past. It utilizes multiple machine learning algorithms that simulate the biological processes for the regulation and metabolism of glucose.
 
@@ -19,16 +28,11 @@ During and after meals, blood glucose values will initially rise, then drop to a
 
 The results as to how long and by how much blood glucose levels will be above target depends on many individual factors, however the progression will be similar for everyone. Please note that this applies to insulin-only therapy. When used with glucagon, the progression will differ significantly; especially during mealtimes.
 
-### How does basal insulin work?
-OmniCore RADD regulates insulin automatically and it will ignore the pre-programmed schedule while running. More accurately, it will allow the programmed schedule to run if conditions allow, otherwise it will suspend it temporarily.
-
-The primary purpose of the scheduled basal insulin in the pod is to have a backup solution in case OmniCore RADD is unable to communicate with the pod. Therefore when starting a pod, you will have to either set a basal schedule of your own or accept the minimalistic schedule based on the profile as suggested by OmniCore RADD.
+### How does basal insulin scheduling work?
+The primary purpose of the scheduled basal insulin in the pod is to have a backup solution in case OmniCore is unable to communicate with the pod. As OmniCore RADD regulates basal insulin automatically, it will suspend and resume the pre-programmed schedule and perform additional boluses if necessary. The schedule has therefore no effect on the final amount of insulin delivered by OmniCore.
 
 ### How does mealtime insulin work?
 As with basal insulin, OmniCore RADD will detect glucose fluctuations and administer specially crafted boluses to eventually reach the target blood glucose value.
-
-### How do I enter carbs?
-You don't. Once started, OmniCore RADD works completely autonomous without any user interaction.
 
 ### Can I set temporary targets?
 Yes, but you really shouldn't. In OmniCore RADD the target is not just a number, there are strategical elements of decision making that are constructed based on the target and the actual context. Changing an active target will force RADD to abandon the current decision making strategy and that will cause delays in reaching said target, especially when at high blood glucose values.
@@ -43,14 +47,12 @@ OmniCore RADD does not blindly try to reach a target, instead it tries to establ
 ### What are special boluses?
 During a normal bolus the pod delivers 0.05mL of liquid every 2 seconds. With special boluses the interval between 0.05mL deliveries will vary and go farther than 2 seconds. Using this bolus scheme prevents insulin leaking from infusion sites and allows for better absorption in the long run.
 
-
 ### How do I start?
 To start off, you need to provide some basic profile information: Height, weight, gender and age.
 
 The initial analysis requires minimum 6 days of CGM and insulin infusion data prior. In case of missing data or data that is flagged as noisy, inaccurate or inconsistent by the analysis, that number will go up.
 
 Once all data is there and the initial analysis is complete, OmniCore RADD will start running.
-
 
 ### How do I use glucagon?
 Glucagon allows the decision making strategy to behave much more aggressively. It will allow mealtime blood glucose to quickly fall to and remain at normal levels even with continued glucose absorption.
@@ -59,16 +61,15 @@ After inserting a pod with glucagon, a calibration will take place that is initi
 
 Glucagon infusion is completely optional and should at the moment be considered experimental.
 
-
 ### What insulin types are supported?
 All rapid acting insulin analogues are supported (e.g. Novorapid / Novolog, Fiasp, Humalog, Apidra). OmniCore RADD doesn't ask you to specify the type of insulin you are using, since their effects vary significantly per individual. However it expects you to be using the same insulin type or mixture consistently. That means if you want to experiment with a different type of insulin, you will have to reset and have OmniCore RADD perform the initial analysis from the start of the experiment.
 
 ### What does it learn about me?
-OmniCore RADD uses combinations of various machine learning algorithms to figure out how to react to blood glucose changes with respect to available data at hand. It is also constantly self-correcting and self-improving iteratively. Hence a reactive and adaptive algorithm.
+OmniCore RADD uses combinations of various machine learning algorithms to figure out how to react to blood glucose changes with respect to available data at hand. It is also self-correcting and self-improving constantly. Hence a reactive and adaptive algorithm.
 
 In terms of artificial intelligence and pattern recognition, it does look for various biological patterns to separate the sources of glucose fluctuations. It also looks for patterns in pod site deterioration in terms of time and infusion volume.
 
-It does not look for time of day / day of week related patterns as to how basal requirements change or what times are likely to be mealtimes or exercises. Experience has shown that algorithms that rely on daily patterns or user entered input (carbs, basal schedules, insulin ratios, action times etc.) perform poorly if these values fail to hold. OmniCore RADD eliminates this problem entirely by relying only on measurable data and therefore does not make assumptions about life style, biological state or other environmental attributes.
+It does not look for time of day / day of week related patterns as to how basal requirements change or what times are likely to be mealtimes or exercises. Experience has shown that algorithms that rely on daily patterns or user entered input (carbs, basal schedules, insulin ratios, action times etc.) perform poorly if these values fail to hold. OmniCore RADD eliminates this problem entirely by relying only on measurable data and therefore does not make assumptions about life style, biological cycles or other environmental attributes.
 
 ### Does it work on my phone?
 Not directly. The OmniCore mobile app works on Android (and soon iPhone) and allows remote control of the pods.
@@ -81,7 +82,7 @@ No, not at the moment. The current beta version requires a lot of CPU power and 
 ### How often does the 'loop' run?
 The decision process is technically not a loop, instead it's an intermediate action, that is run whenever necessary. It is triggered by CGM updates, external insulin infusions and new findings of the optimizer service, as well as at regular intervals to cover when CGM data is missing.
 
-The actual 'loop' is the optimizer service (that is also responsible for the initial analysis). Because it is constantly running with and without new data, reevaluating past findings, creating and adapting strategies in search of a better outcome and does this in a never ending loop.
+The actual 'loop' is the optimizer service, which is also responsible for the initial analysis. It runs continuously even when no new data is present, re-evaluates past findings, creates and adapts strategies trying to find a better decision function. This happens in a never ending loop.
 
 ### Where do I get more information?
 Detailed examples of how OmniCore RADD performs in daily life (and some pretty pictures) will be posted. For the moment, you can add the [main repository page](https://github.com/winemug/OmniCore) to your watch-list on github to get notified of announcements.
