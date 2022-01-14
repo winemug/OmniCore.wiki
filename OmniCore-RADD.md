@@ -2,6 +2,10 @@
 
 *WARNING*: Reactive Adaptive Drug Delivery is the therapy automation system provided by OmniCore and is currently in BETA status. Information on this page may change over the course of the development and testing phase.
 
+Please see the project website for up to date information:
+
+https://balya.net/omnicore/radd.html
+
 ## Frequently Asked Questions
 
 ### What does OmniCore RADD do differently than ___ ?
